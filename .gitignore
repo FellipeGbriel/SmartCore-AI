@@ -79,3 +79,10 @@ __recovery/
 
 # Boss dependency manager vendor folder https://github.com/HashLoad/boss
 modules/
+
+# ===== Saidas de compilacao deste projeto =====
+Win32/
+Win64/
+
+# ===== E-book (fonte local, fora do repositorio) =====
+/ebook/

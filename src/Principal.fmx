@@ -1,0 +1,337 @@
+object frmPrincipal: TfrmPrincipal
+  Left = 0
+  Top = 0
+  Caption = 'Central de Chamados - SmartCore AI'
+  ClientHeight = 640
+  ClientWidth = 1000
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object layTopo: TLayout
+    Align = Top
+    Padding.Left = 8.000000000000000000
+    Padding.Top = 8.000000000000000000
+    Padding.Right = 8.000000000000000000
+    Padding.Bottom = 8.000000000000000000
+    Size.Width = 1000.000000000000000000
+    Size.Height = 44.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object lblProvedor: TLabel
+      Align = Left
+      Position.X = 8.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 64.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Provedor:'
+      TabOrder = 0
+    end
+    object cbProvedor: TComboBox
+      Align = Left
+      Items.Strings = (
+        'Ollama'
+        'Gemini'
+        'OpenAI'
+        'Claude')
+      ItemIndex = 0
+      Margins.Right = 16.000000000000000000
+      Position.X = 72.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 130.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      OnChange = cbProvedorChange
+    end
+    object lblModelo: TLabel
+      Align = Left
+      Position.X = 218.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 56.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Modelo:'
+      TabOrder = 2
+    end
+    object edModelo: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Left
+      TabOrder = 3
+      Margins.Right = 16.000000000000000000
+      Position.X = 274.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 240.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+    end
+    object btnTestar: TButton
+      Align = Left
+      Position.X = 530.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 130.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Text = 'Testar conex'#227'o'
+      OnClick = btnTestarClick
+    end
+  end
+  object lblStatus: TLabel
+    Align = Bottom
+    Margins.Left = 8.000000000000000000
+    Margins.Right = 8.000000000000000000
+    Margins.Bottom = 4.000000000000000000
+    Position.X = 8.000000000000000000
+    Position.Y = 610.000000000000000000
+    Size.Width = 984.000000000000000000
+    Size.Height = 26.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Pronto'
+    TabOrder = 1
+  end
+  object lbChamados: TListBox
+    Align = Left
+    Margins.Left = 8.000000000000000000
+    Margins.Bottom = 4.000000000000000000
+    Position.X = 8.000000000000000000
+    Position.Y = 44.000000000000000000
+    Size.Width = 300.000000000000000000
+    Size.Height = 562.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    DisableFocusEffect = True
+    DefaultItemStyles.ItemStyle = ''
+    DefaultItemStyles.GroupHeaderStyle = ''
+    DefaultItemStyles.GroupFooterStyle = ''
+    OnChange = lbChamadosChange
+    Viewport.Width = 296.000000000000000000
+    Viewport.Height = 558.000000000000000000
+  end
+  object layDetalhe: TLayout
+    Align = Client
+    Padding.Left = 12.000000000000000000
+    Padding.Right = 8.000000000000000000
+    Padding.Bottom = 4.000000000000000000
+    Size.Width = 692.000000000000000000
+    Size.Height = 566.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 3
+    object lblAssunto: TLabel
+      Align = Top
+      StyledSettings = [Family, FontColor]
+      Position.X = 12.000000000000000000
+      Size.Width = 672.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 16.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      Text = 'Assunto'
+      TabOrder = 0
+    end
+    object lblCliente: TLabel
+      Align = Top
+      Position.X = 12.000000000000000000
+      Position.Y = 26.000000000000000000
+      Size.Width = 672.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Cliente'
+      TabOrder = 1
+    end
+    object mmDescricao: TMemo
+      Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+      DataDetectorTypes = []
+      ReadOnly = True
+      TextSettings.WordWrap = True
+      Align = Top
+      Position.X = 12.000000000000000000
+      Position.Y = 48.000000000000000000
+      Size.Width = 672.000000000000000000
+      Size.Height = 120.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Viewport.Width = 668.000000000000000000
+      Viewport.Height = 116.000000000000000000
+    end
+    object layAcoes: TLayout
+      Align = Top
+      Padding.Top = 8.000000000000000000
+      Padding.Bottom = 8.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 168.000000000000000000
+      Size.Width = 672.000000000000000000
+      Size.Height = 46.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      object btnResumir: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Resumir'
+        OnClick = btnResumirClick
+      end
+      object btnClassificar: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 128.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 120.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Classificar'
+        OnClick = btnClassificarClick
+      end
+      object btnSugerir: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 256.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 140.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'Sugerir resposta'
+        OnClick = btnSugerirClick
+      end
+      object btnCancelar: TButton
+        Align = Left
+        Enabled = False
+        Position.X = 404.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 100.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Text = 'Cancelar'
+        OnClick = btnCancelarClick
+      end
+    end
+    object lblClassificacao: TLabel
+      Align = Top
+      AutoSize = True
+      Margins.Bottom = 8.000000000000000000
+      Position.X = 12.000000000000000000
+      Position.Y = 214.000000000000000000
+      Size.Width = 672.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Classifica'#231#227'o'
+      TabOrder = 4
+    end
+    object mmResultado: TMemo
+      Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+      DataDetectorTypes = []
+      ReadOnly = True
+      TextSettings.WordWrap = True
+      Align = Client
+      Size.Width = 672.000000000000000000
+      Size.Height = 318.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      Viewport.Width = 668.000000000000000000
+      Viewport.Height = 314.000000000000000000
+    end
+  end
+  object AIConnection1: TAIConnection
+    DriverName = 'Ollama'
+    Left = 56
+    Top = 320
+  end
+  object agResumir: TAIChatAgent
+    Connection = AIConnection1
+    Instructions.Strings = (
+      'Voc'#234' '#233' assistente de uma central de suporte de software.'
+      'Resuma o chamado em no m'#225'ximo duas frases curtas, em portugu'#234's do Brasil.'
+      'Destaque o problema e o impacto para o cliente.'
+      'N'#227'o invente informa'#231#245'es que n'#227'o est'#227'o no chamado.')
+    Tools.Functions = <>
+    Tools.Agents = <>
+    Tools.MCPServers = <>
+    AutoRegisterInvokables = False
+    Skills = <>
+    Options.AssignedValues = [Temperature]
+    Options.Temperature = 0.200000000000000000
+    Stream = True
+    OnError = AgenteError
+    OnCancelled = AgenteCancelled
+    OnStarted = AgenteStarted
+    OnFinished = AgenteFinished
+    OnPartial = AgentePartial
+    OnComplete = AgenteComplete
+    Left = 56
+    Top = 384
+  end
+  object agClassificar: TAIJSONAgent
+    Connection = AIConnection1
+    Instructions.Strings = (
+      'Voc'#234' classifica chamados de uma central de suporte de software.'
+      ''
+      'Categoria:'
+      '- Tecnico: erros, travamentos, lentid'#227'o ou falhas do sistema.'
+      '- Financeiro: boletos, cobran'#231'as, pagamentos.'
+      '- Comercial: interesse em produtos, pre'#231'os ou propostas.'
+      '- Cadastro: altera'#231#227'o de dados cadastrais.'
+      ''
+      'Prioridade:'
+      '- Urgente: a opera'#231#227'o do cliente est'#225' parada.'
+      '- Alta: h'#225' preju'#237'zo financeiro ou prazo pr'#243'ximo.'
+      '- Media: atrapalha o trabalho, mas n'#227'o impede.'
+      '- Baixa: d'#250'vida ou pedido sem pressa.'
+      ''
+      'Justificativa: uma frase curta, em portugu'#234's do Brasil.')
+    Tools.Functions = <>
+    Tools.Agents = <>
+    Tools.MCPServers = <>
+    AutoRegisterInvokables = False
+    Skills = <>
+    Options.AssignedValues = [Temperature]
+    Options.Temperature = 0.100000000000000000
+    OnError = AgenteError
+    OnCancelled = AgenteCancelled
+    OnStarted = AgenteStarted
+    OnFinished = AgenteFinished
+    OnComplete = agClassificarComplete
+    Left = 160
+    Top = 384
+  end
+  object agResponder: TAIChatAgent
+    Connection = AIConnection1
+    Instructions.Strings = (
+      'Voc'#234' redige respostas de uma central de suporte de software.'
+      ''
+      'Antes de escrever, chame a fun'#231#227'o consultar_cliente com o c'#243'digo do cliente.'
+      'Comece a resposta cumprimentando o cliente pelo nome.'
+      'Se o plano for Premium, diga que o atendimento '#233' priorit'#225'rio.'
+      'Se o contrato n'#227'o estiver ativo, explique com educa'#231#227'o que '#233' preciso'
+      'regularizar o contrato para continuar o atendimento.'
+      ''
+      'Escreva em portugu'#234's do Brasil, em tom cordial, com no m'#225'ximo seis linhas.'
+      'N'#227'o invente prazos, valores nem procedimentos t'#233'cnicos.')
+    Tools.Functions = <>
+    Tools.Agents = <>
+    Tools.MCPServers = <>
+    Skills = <>
+    Options.AssignedValues = [Temperature]
+    Options.Temperature = 0.300000000000000000
+    Stream = True
+    MaxSteps = 4
+    OnToolCall = agResponderToolCall
+    OnError = AgenteError
+    OnCancelled = AgenteCancelled
+    OnStarted = AgenteStarted
+    OnFinished = AgenteFinished
+    OnPartial = AgentePartial
+    OnComplete = AgenteComplete
+    Left = 264
+    Top = 384
+  end
+end
