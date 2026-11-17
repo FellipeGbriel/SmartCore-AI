@@ -31,7 +31,7 @@ uses
   // correspondente nao pode ser usado em AIConnection1.DriverName.
   SmartCoreAI.Driver.Ollama, SmartCoreAI.Driver.Gemini,
   SmartCoreAI.Driver.OpenAI, SmartCoreAI.Driver.Claude,
-  Chamados.Modelo;
+  Chamados.Modelo, System.JSON.Types, SmartCoreAI.Exceptions;
 
 type
   TfrmPrincipal = class(TForm)

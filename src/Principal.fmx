@@ -61,9 +61,9 @@ object frmPrincipal: TfrmPrincipal
       Touch.InteractiveGestures = [LongTap, DoubleTap]
       Align = Left
       TabOrder = 3
-      Margins.Right = 16.000000000000000000
       Position.X = 274.000000000000000000
       Position.Y = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
       Size.Width = 240.000000000000000000
       Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
@@ -222,7 +222,7 @@ object frmPrincipal: TfrmPrincipal
       Position.X = 12.000000000000000000
       Position.Y = 214.000000000000000000
       Size.Width = 672.000000000000000000
-      Size.Height = 22.000000000000000000
+      Size.Height = 16.000000000000000000
       Size.PlatformDefault = False
       Text = 'Classifica'#231#227'o'
       TabOrder = 4
@@ -234,11 +234,11 @@ object frmPrincipal: TfrmPrincipal
       TextSettings.WordWrap = True
       Align = Client
       Size.Width = 672.000000000000000000
-      Size.Height = 318.000000000000000000
+      Size.Height = 324.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 5
       Viewport.Width = 668.000000000000000000
-      Viewport.Height = 314.000000000000000000
+      Viewport.Height = 320.000000000000000000
     end
   end
   object AIConnection1: TAIConnection
@@ -250,7 +250,9 @@ object frmPrincipal: TfrmPrincipal
     Connection = AIConnection1
     Instructions.Strings = (
       'Voc'#234' '#233' assistente de uma central de suporte de software.'
-      'Resuma o chamado em no m'#225'ximo duas frases curtas, em portugu'#234's do Brasil.'
+      
+        'Resuma o chamado em no m'#225'ximo duas frases curtas, em portugu'#234's d' +
+        'o Brasil.'
       'Destaque o problema e o impacto para o cliente.'
       'N'#227'o invente informa'#231#245'es que n'#227'o est'#227'o no chamado.')
     Tools.Functions = <>
@@ -308,13 +310,19 @@ object frmPrincipal: TfrmPrincipal
     Instructions.Strings = (
       'Voc'#234' redige respostas de uma central de suporte de software.'
       ''
-      'Antes de escrever, chame a fun'#231#227'o consultar_cliente com o c'#243'digo do cliente.'
+      
+        'Antes de escrever, chame a fun'#231#227'o consultar_cliente com o c'#243'digo' +
+        ' do cliente.'
       'Comece a resposta cumprimentando o cliente pelo nome.'
       'Se o plano for Premium, diga que o atendimento '#233' priorit'#225'rio.'
-      'Se o contrato n'#227'o estiver ativo, explique com educa'#231#227'o que '#233' preciso'
+      
+        'Se o contrato n'#227'o estiver ativo, explique com educa'#231#227'o que '#233' pre' +
+        'ciso'
       'regularizar o contrato para continuar o atendimento.'
       ''
-      'Escreva em portugu'#234's do Brasil, em tom cordial, com no m'#225'ximo seis linhas.'
+      
+        'Escreva em portugu'#234's do Brasil, em tom cordial, com no m'#225'ximo se' +
+        'is linhas.'
       'N'#227'o invente prazos, valores nem procedimentos t'#233'cnicos.')
     Tools.Functions = <>
     Tools.Agents = <>
